@@ -18,11 +18,11 @@
     ];
   }
   {
-    name = "asgard";
+    name = "vega";
     flag = "";
-    fqdn = "asgard.bxteam.org";
+    fqdn = "notes.bxteam.org";
     reality = {
-      sni = "asgard.bxteam.org";
+      sni = "notes.bxteam.org";
       dest = "127.0.0.1:443";
     };
     bandwidth = {
@@ -31,8 +31,8 @@
       down = 100;
     };
     inbounds = [
-      { group = "asgard"; port = 8443; path = "/static/media"; }
-      { group = "asgard"; protocol = "hysteria"; port = 443; }
+      { group = "vega"; port = 8443; path = "/static/media"; }
+      { group = "vega"; protocol = "hysteria"; port = 443; }
     ];
   }
 ]

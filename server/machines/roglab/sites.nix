@@ -70,6 +70,14 @@ let
       build = "bun install && bun run build";
       static = "dist";
     };
+
+    mach875 = {
+      repo = "BX-Team/mach875";
+      branch = "master";
+      domains = [ "school875.roglab.ru" ];
+      build = "bun install && bun run build";
+      static = "dist";
+    };
   };
 
   databases = [ "roglab" "prikazy" "kadet" "app-backend" ];

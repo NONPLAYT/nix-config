@@ -4,7 +4,7 @@
     limit = "150G";
   }
   {
-    name = "asgard";
+    name = "vega";
     limit = "unlimited";
   }
 ]

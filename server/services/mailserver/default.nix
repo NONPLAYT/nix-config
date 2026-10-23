@@ -60,6 +60,11 @@
       '';
     };
 
+    accounts."noreply@bxteam.org" = {
+      hashedPasswordFile = config.sops.secrets."stockholm/mail/noreply/hash".path;
+      sendOnly = true;
+    };
+
     x509.useACMEHost = "stockholm.bxteam.org";
   };
 

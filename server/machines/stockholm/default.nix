@@ -6,6 +6,7 @@
     ../../services/cloudflared
     ../../services/frp
     ../../services/mailserver
+    ../../services/mojang-proxy
     ../../services/nginx
     ../../services/reposilite
     ../../services/rfc-bot

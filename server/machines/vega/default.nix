@@ -17,7 +17,7 @@
   systemd.generators.systemd-gpt-auto-generator = "/dev/null";
 
   networking = {
-    hostName = "asgard";
+    hostName = "vega";
     enableIPv6 = false;
     dhcpcd = {
       enable = true;
@@ -35,22 +35,10 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGvxxKIkxf7R7XYY0wmTbIgtGJ5zh5T8tmbo1Rv1LXc eblan@asgard"
   ];
 
-  services.nginx.virtualHosts."asgard.bxteam.org" = {
+  # Cover site for the proxy node: reality and hysteria both fall back to it.
+  services.nginx.virtualHosts."notes.bxteam.org" = {
     enableACME = true;
     forceSSL = true;
-    locations."/" = {
-      index = "index.html";
-      root = pkgs.writeTextDir "index.html" ''
-        <!doctype html>
-        <html lang="en">
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>asgard.bxteam.org</title>
-        </head>
-        <body></body>
-        </html>
-      '';
-    };
+    root = ./site;
   };
 }
