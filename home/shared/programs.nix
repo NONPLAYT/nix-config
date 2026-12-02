@@ -69,6 +69,7 @@ in
   ../programs/easyeffects
   ../programs/helium
   ../programs/java
+  ../programs/spicetify
   ../programs/zed
   ../programs/zsh
   more

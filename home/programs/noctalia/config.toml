@@ -103,6 +103,10 @@ builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "niri"]
 enable_community_templates = true
 community_ids = ["zed"]
 
+[theme.templates.user.spicetify]
+input_path = "/etc/nixos/home/programs/spicetify/noctalia-colors.json"
+output_path = "$XDG_STATE_HOME/spicetify/noctalia-colors.json"
+
 # ── Notifications ─────────────────────────────────────────────────────────────
 
 [notification]

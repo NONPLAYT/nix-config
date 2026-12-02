@@ -70,7 +70,6 @@ let
       r2modman # modding tool
       naps2 # scanner for printers
       libreoffice-stable # document, spreadsheet, presentation editor
-      spotify # music player
     ]
     ++ fontPkgs;
 

@@ -56,6 +56,11 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nsticky = {
       url = "github:lonerOrz/nsticky";
       inputs.nixpkgs.follows = "nixpkgs";
