@@ -18,8 +18,6 @@
     domains = [ "bxteam.org" ];
     systemContact = "postmaster@bxteam.org";
 
-    localDnsResolver = false;
-
     accounts."mail@bxteam.org" = {
       hashedPasswordFile = config.sops.secrets."stockholm/mail/hash".path;
       aliases = [

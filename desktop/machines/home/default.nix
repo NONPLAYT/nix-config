@@ -13,6 +13,7 @@
     ../../services/frp
     ../../services/mihomo
     ../../services/printing
+    ./limine.nix
   ];
 
   boot = {
@@ -108,9 +109,9 @@
 
   services.blueman.enable = true;
 
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 
   services.userborn.enable = true;
