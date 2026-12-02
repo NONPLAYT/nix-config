@@ -9,7 +9,7 @@ in
   _module.args.tunneled = {
     enableACME = lib.mkForce false;
     forceSSL = lib.mkForce false;
-    listenAddresses = [ "127.0.0.1" ];
+    listen = [{ addr = "127.0.0.1"; port = 80; }];
   };
 
   services.cloudflared = {

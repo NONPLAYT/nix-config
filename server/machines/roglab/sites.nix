@@ -347,8 +347,6 @@ in
     domains = [ "roglab.ru" ];
     systemContact = "postmaster@roglab.ru";
 
-    localDnsResolver = false;
-
     accounts."support@roglab.ru" = {
       hashedPasswordFile = config.sops.secrets."roglab/mail/hash".path;
       aliases = [

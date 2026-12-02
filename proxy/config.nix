@@ -5,7 +5,19 @@ let
 
   placeholder = config.sops.placeholder;
 
+  routing = import ./routing.nix;
+
   datagramMtu = 1300;
+
+  fingerprints = {
+    default = "firefox";
+    clash = "safari";
+  };
+
+  xmux = {
+    maxConnections = "2";
+    hMaxReusableSecs = "900-1800";
+  };
 
   protocolOf = i: i.protocol or "vless";
   tagOf = i: "${protocolOf i}-${i.group}";
@@ -19,8 +31,9 @@ let
       type = "xhttp";
       mode = "packet-up";
       inherit (i) path;
-      fp = "firefox";
-      sni = n.reality.sni;
+      extra = builtins.toJSON { inherit xmux; };
+      fp = fingerprints.default;
+      sni = n.fqdn;
       pbk = placeholder."proxy/nodes/${n.name}/pbk";
       sid = placeholder."proxy/nodes/${n.name}/sid";
     };
@@ -60,6 +73,28 @@ let
   } // optionalAttrs (u ? limit) { inherit (u) limit; }
   // optionalAttrs (u ? expires) { inherit (u) expires; };
 
+  routingProfile = {
+    Name = routing.name;
+    GlobalProxy = lib.boolToString routing.globalProxy;
+    DomainStrategy = routing.domainStrategy;
+    RemoteDNSType = "DoH";
+    RemoteDNSDomain = routing.dns.remote.doh;
+    RemoteDNSIP = routing.dns.remote.ip;
+    DomesticDNSType = "DoH";
+    DomesticDNSDomain = routing.dns.domestic.doh;
+    DomesticDNSIP = routing.dns.domestic.ip;
+    DnsHosts = routing.dns.hosts;
+    FakeDNS = "false";
+    Geoipurl = routing.geo.ip.url;
+    Geositeurl = routing.geo.site.url;
+    DirectSites = routing.direct.sites;
+    DirectIp = routing.direct.ips;
+    ProxySites = routing.proxy.sites;
+    ProxyIp = routing.proxy.ips;
+    BlockSites = routing.block.sites;
+    BlockIp = routing.block.ips;
+  };
+
   group = g: { inherit (g) name; } // optionalAttrs (g.limit != null) {
     inherit (g) limit;
   };
@@ -87,8 +122,16 @@ in
         reset_minute = 0;
         reset_utc_offset_hours = 3;
       };
-      happ_routing = builtins.toJSON
-        (builtins.fromJSON (builtins.readFile ./profiles/happ-routing.json));
+      routing = {
+        happ = routingProfile // {
+          RouteOrder = "block-proxy-direct";
+          RemoteDns = routing.dns.remote.ip;
+          DomesticDns = routing.dns.domestic.ip;
+          UseChunkFiles = "true";
+        };
+        incy = routingProfile;
+      };
+      fingerprints = removeAttrs fingerprints [ "default" ];
       clash = {
         selector = "PROXY";
         auto = "⚡️ Авто";

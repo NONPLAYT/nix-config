@@ -5,18 +5,13 @@ let
 
   node = lib.findFirst (n: n.name == host) (throw "no node entry for ${host}") xctrlNodes;
 
+  geo = (import ./routing.nix).geo;
   geoAssets = pkgs.linkFarm "xray-geoassets" {
-    "geoip.dat" = pkgs.fetchurl {
-      url = "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip@202611011023/release/geoip.dat";
-      hash = "sha256-T6araUmYjrpYzo33Rwyj/vNbhpL4cNf2VayuCkm3jxw=";
-    };
-    "geosite.dat" = pkgs.fetchurl {
-      url = "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite@202610120948/release/geosite.dat";
-      hash = "sha256-lfFcQ+bzNWxR4UpES8nZml5IEGQAcAibe6RrMdbN8AE=";
-    };
+    "geoip.dat" = pkgs.fetchurl geo.ip;
+    "geosite.dat" = pkgs.fetchurl geo.site;
   };
 
-  realityIsLocal = lib.hasPrefix "127.0.0.1" node.reality.dest;
+  coverPort = 4443;
 
   protocolOf = i: i.protocol or "vless";
   tagOf = i: "${protocolOf i}-${i.group}";
@@ -44,8 +39,9 @@ let
         tcpKeepAliveInterval = 15;
       };
       realitySettings = {
-        target = node.reality.dest;
-        serverNames = [ node.reality.sni ];
+        target = "127.0.0.1:${toString coverPort}";
+        xver = 1;
+        serverNames = [ node.fqdn ];
         privateKey = config.sops.placeholder."${host}/xray/private-key";
         shortIds = [ config.sops.placeholder."proxy/nodes/${host}/sid" ];
       };
@@ -103,8 +99,7 @@ let
         "https+local://8.8.8.8/dns-query"
       ];
       queryStrategy = "UseIPv4";
-    } // lib.optionalAttrs realityIsLocal {
-      hosts = { "${node.reality.sni}" = "127.0.0.1"; };
+      hosts = { "${node.fqdn}" = "127.0.0.1"; };
     };
 
     log = {
@@ -226,7 +221,18 @@ in
     postrotate = "${pkgs.systemd}/bin/systemctl kill -s USR1 xray.service || true";
   };
 
-  networking.hosts."127.0.0.1" = lib.optional realityIsLocal node.reality.sni;
+  networking.hosts."127.0.0.1" = [ node.fqdn ];
+
+  services.nginx = {
+    defaultListen = [
+      { addr = "0.0.0.0"; port = 80; ssl = false; }
+      { addr = "127.0.0.1"; port = coverPort; ssl = true; proxyProtocol = true; }
+    ];
+    commonHttpConfig = ''
+      set_real_ip_from 127.0.0.1;
+      real_ip_header proxy_protocol;
+    '';
+  };
 
   networking.firewall = {
     allowedTCPPorts = map (i: i.port) (lib.filter (i: protocolOf i == "vless") node.inbounds);

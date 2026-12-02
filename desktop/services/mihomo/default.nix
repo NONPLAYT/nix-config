@@ -35,6 +35,8 @@
         proxy-server-nameserver:
           - https://1.1.1.1/dns-query
           - https://8.8.8.8/dns-query
+        direct-nameserver:
+          - https://77.88.8.8/dns-query
         nameserver-policy:
           '+.google.com': '111.88.96.50'
           '*.google.com': '111.88.96.50'
