@@ -9,6 +9,7 @@
   ];
 
   services.qemuGuest.enable = true;
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 
   networking = {
     domain = "bxteam.org";
