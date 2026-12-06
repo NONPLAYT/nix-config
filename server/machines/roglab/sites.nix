@@ -8,7 +8,7 @@ let
 
   sites = {
     roglab = {
-      repo = "BX-Team/roglab";
+      repo = "roglab-dev/roglab";
       branch = "master";
       port = 3001;
       domains = [ "roglab.ru" ];
@@ -19,7 +19,7 @@ let
     };
 
     prikazy = {
-      repo = "BX-Team/prikazy";
+      repo = "roglab-dev/prikazy";
       branch = "main";
       port = 3002;
       domains = [ "prikazy.roglab.ru" ];
@@ -29,7 +29,7 @@ let
     };
 
     kadet = {
-      repo = "BX-Team/kadet";
+      repo = "roglab-dev/kadet";
       branch = "main";
       port = 3003;
       domains = [ "kadet.roglab.ru" ];
@@ -44,7 +44,7 @@ let
     };
 
     app-backend = {
-      repo = "BX-Team/app-backend";
+      repo = "roglab-dev/app-backend";
       branch = "main";
       port = 3004;
       domains = [ "server.roglab.ru" ];
@@ -55,7 +55,7 @@ let
     };
 
     app-frontend = {
-      repo = "BX-Team/app-frontend";
+      repo = "roglab-dev/app-frontend";
       branch = "main";
       domains = [ "app.roglab.ru" ];
       build = "bun install && bun run build";
@@ -64,7 +64,7 @@ let
     };
 
     hike = {
-      repo = "BX-Team/hike";
+      repo = "roglab-dev/hike";
       branch = "master";
       domains = [ "hike.roglab.ru" ];
       build = "bun install && bun run build";
@@ -72,7 +72,7 @@ let
     };
 
     mach875 = {
-      repo = "BX-Team/mach875";
+      repo = "roglab-dev/mach875";
       branch = "master";
       domains = [ "school875.roglab.ru" ];
       build = "bun install && bun run build";
@@ -212,7 +212,7 @@ in
     owner = "root";
     group = "sites-git";
     mode = "0440";
-    content = "https://nonplay:${config.sops.placeholder.github-token}@github.com\n";
+    content = "https://x-access-token:${config.sops.placeholder."roglab/github/token"}@github.com\n";
   };
 
   sops.secrets = lib.listToAttrs (map
