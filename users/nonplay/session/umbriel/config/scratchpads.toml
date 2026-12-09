@@ -1,0 +1,13 @@
+[[scratchpad]]
+name = "music"
+spawn_when_empty = "spotify"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^[Ss]potify$"
+default_scratchpad = "music"
+default_focused = true
+default_floating_size = { width = 0.7, height = 0.75 }
+
+[keybinds]
+"Mod+S" = { action = "scratchpad-toggle music", repeat = false }

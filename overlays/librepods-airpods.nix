@@ -40,6 +40,10 @@ stdenv.mkDerivation {
     qt6.wrapQtAppsHook
   ];
 
+  postInstall = ''
+    sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$out/share/applications/me.kavishdevar.librepods.desktop"
+  '';
+
   meta = {
     description = "Patched librepods daemon for the noctalia airpods plugin";
     homepage = "https://github.com/harveywuk/librepods";

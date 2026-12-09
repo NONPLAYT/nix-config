@@ -1,0 +1,49 @@
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = ["^[Vv][Ll][Cc]", "^[Mm][Pp][Vv]"]
+corner_radius = 0
+
+[[window_rule]]
+match.app_id = ["^jetbrains-idea$", "^kitty$"]
+default_maximize = true
+
+[[window_rule]]
+match.app_id = ["^riven$", "^dev[.]noctalia[.]luciole$"]
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts"
+default_floating = true
+default_focused = false
+default_position = { x = 8, y = 8, anchor = "bottom_right" }
+corner_radius = 0
+border_width = 0
+
+[[window_rule]]
+match.title = ["[Pp]icture.[Ii]n.[Pp]icture", "(К|к)артинка в картинке"]
+default_floating = true
+default_maximize = false
+default_floating_size_px = { width = 480, height = 270 }
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "nngceckbapebfimnlniiiahkandclblb"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = ["^dev[.]noctalia[.]UmbrielSharePicker$", "^dev[.]noctalia[.]UmbrielShortcuts$"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^robloxstudiobeta[.]exe$"
+match.is_dialog = false
+default_floating = false
+default_scrolling_extent = 1.0

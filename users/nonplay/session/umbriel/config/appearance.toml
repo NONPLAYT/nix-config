@@ -1,0 +1,19 @@
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 12
+
+[appearance.blur]
+enabled = true
+passes = 1
+radius = 5
+noise = 0.0
+brightness = 1.0
+contrast = 1.0
+saturation = 1.0
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 5

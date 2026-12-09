@@ -329,7 +329,7 @@ scaffoldRepo() {
         return 0
     fi
 
-    local mdir="$REPO_DIR/server/machines/$NEW_HOST"
+    local mdir="$REPO_DIR/hosts/$NEW_HOST"
     if [ -d "$mdir" ]; then
         log "machine dir $mdir already exists in repo — leaving untouched"
     else
@@ -342,8 +342,8 @@ scaffoldRepo() {
 {
   imports = [
     ./hardware-configuration.nix
-    # ../../services/xray
-    # ../../services/health
+    # ../../modules/server/services/xray
+    # ../../modules/server/services/health
   ];
 
   boot = {
@@ -377,8 +377,8 @@ The repo is already at /etc/nixos. Generator output is at /etc/nixos-generated.
 \`\`\`bash
 cd /etc/nixos
 
-# 1. Add $NEW_HOST to flake.nix nixosConfigurations (copy an existing VPS block)
-# 2. Merge networking.nix.generated → server/machines/$NEW_HOST/default.nix
+# 1. Add $NEW_HOST = "server"; to the hosts table in flake.nix
+# 2. Merge networking.nix.generated → hosts/$NEW_HOST/default.nix
 #    (or import it directly), then delete networking.nix.generated
 # 3. Build:
 nh os switch

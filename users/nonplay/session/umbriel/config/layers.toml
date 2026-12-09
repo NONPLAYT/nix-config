@@ -1,0 +1,8 @@
+[[layer_rule]]
+match.namespace = "^noctalia-bar-main$"
+blur = true
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true

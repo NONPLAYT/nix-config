@@ -1,0 +1,19 @@
+[input.keyboard]
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+numlock_toggle = true
+repeat_delay = 250
+repeat_rate = 35
+
+[input.touchpad]
+natural_scroll = true
+accel_profile = "flat"
+scroll_factor = 0.5
+
+[input.mouse]
+accel_profile = "flat"
+
+[input.cursor]
+theme = "breeze_cursors"
+size = 24
+follows_focus = true

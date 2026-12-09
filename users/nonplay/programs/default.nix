@@ -1,0 +1,20 @@
+{
+  imports = [
+    ./ayugram
+    ./claude
+    ./dconf
+    ./easyeffects
+    ./helium
+    ./java
+    ./kitty
+    ./libreoffice
+    ./librepods
+    ./luciole
+    ./spicetify
+    ./zed
+    ./zsh
+    ./cli.nix
+    ./media.nix
+    ./ssh.nix
+  ];
+}
