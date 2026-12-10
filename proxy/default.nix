@@ -18,6 +18,6 @@ in
 
   imports =
     lib.optionals (isNode || isController) [ ./config.nix ]
-    ++ lib.optionals isNode [ ./xray.nix ./agent.nix ]
+    ++ lib.optionals isNode [ ./mihomo.nix ./agent.nix ]
     ++ lib.optional isController ./controller.nix;
 }

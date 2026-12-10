@@ -540,11 +540,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796173665,
-        "narHash": "sha256-NtNnmet4hblrzAgT9r7qfpcN2zhUlTD0LNF9hN3yqpE=",
+        "lastModified": 1796863545,
+        "narHash": "sha256-Y0vshqJA7+qjuWlUmCUFYkYkeEdfQaQU2stNIt/Al6A=",
         "owner": "NONPLAYT",
         "repo": "xctrl",
-        "rev": "91df13e6e150c2872e5ecabbb49eb20d12587f6b",
+        "rev": "68dda0eaa6a3684d46903679e95d297381fc27b4",
         "type": "github"
       },
       "original": {

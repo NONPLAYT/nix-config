@@ -10,8 +10,8 @@ in
   systemd.services.xctrl-agent = {
     description = "xctrl node agent";
     wantedBy = [ "multi-user.target" ];
-    after = [ "sops-install-secrets.service" "xray.service" ];
-    wants = [ "xray.service" ];
+    after = [ "sops-install-secrets.service" "mihomo.service" ];
+    wants = [ "mihomo.service" ];
     serviceConfig = {
       ExecStart = "${xctrl}/bin/xctrl agent";
       User = "xctrl";

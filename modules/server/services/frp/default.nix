@@ -24,8 +24,8 @@ in
   networking.firewall.allowedTCPPorts = [ bindPort ];
 
   proxy.adminForwards.home-ssh = {
+    address = "127.0.0.1";
     port = 2023;
-    target = "127.0.0.1:2023";
   };
 
   systemd.services.frp = {

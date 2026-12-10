@@ -11,7 +11,6 @@ let
 
   fingerprints = {
     default = "firefox";
-    clash = "safari";
   };
 
   xmux = {
@@ -114,7 +113,6 @@ in
       agent_listen = "127.0.0.1:10086";
       admin_listen = "127.0.0.1:10087";
       controller_api = "http://127.0.0.1:10087";
-      xray_api = "127.0.0.1:10085";
       api_path = xctrlApiPath;
       quota = {
         reset_day = 29;
@@ -132,6 +130,10 @@ in
         incy = routingProfile;
       };
       fingerprints = removeAttrs fingerprints [ "default" ];
+      app_headers.rabbit-hole = {
+        display-mode = "single";
+        use-progress-bar = "1";
+      };
       clash = {
         selector = "PROXY";
         auto = "⚡️ Авто";
@@ -143,6 +145,11 @@ in
       users = map user xctrlUsers;
     } // optionalAttrs xctrlIsNode {
       node = host;
+      mihomo = {
+        inherit (config.proxy.mihomo) api;
+        secret = placeholder."proxy/token";
+        base = config.proxy.mihomo.settings;
+      };
     });
   };
 

@@ -4,24 +4,21 @@
   options.proxy.adminForwards = lib.mkOption {
     type = lib.types.attrsOf (lib.types.submodule {
       options = {
+        address = lib.mkOption {
+          type = lib.types.str;
+          description = "Address on the node the name resolves to for admins.";
+        };
         port = lib.mkOption {
           type = lib.types.port;
-          description = ''
-            TCP port an admin dials through the VPN, on any public address.
-            Matched by port, not address: clients keep private and reserved
-            ranges out of the tunnel, so a magic address never reaches xray.
-          '';
-        };
-        target = lib.mkOption {
-          type = lib.types.str;
-          description = "host:port on the node the connection is redirected to.";
+          description = "TCP port an admin dials on `<name>.xctrl`; it is kept as is.";
         };
       };
     });
     default = { };
     description = ''
-      Loopback services on this node that admins reach through xray by dialling
-      a fixed port. Everyone else goes out to the real destination as usual.
+      Loopback services on this node that admins reach through mihomo by
+      dialling `<name>.xctrl:<port>`. The client must hand mihomo the name, not
+      an address; everyone else resolves it to loopback and is rejected.
     '';
   };
 }

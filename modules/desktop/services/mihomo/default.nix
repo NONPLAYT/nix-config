@@ -103,6 +103,10 @@
           use:
             - xctrl
           filter: "udp"
+        - name: XCTRL
+          type: select
+          use:
+            - xctrl
 
       rule-providers:
         private-domains:
@@ -265,14 +269,6 @@
           path: ./ruleset/telegram-ips.mrs
           proxy: PROXY
           interval: 86400
-        ru-blocked-ips:
-          type: http
-          behavior: ipcidr
-          format: mrs
-          url: https://raw.githubusercontent.com/runetfreedom/russia-blocked-geoip/release/mrs/ru-blocked.mrs
-          path: ./ruleset/ru-blocked-ips.mrs
-          proxy: PROXY
-          interval: 21600
         torrent-clients:
           type: http
           behavior: classical
@@ -298,9 +294,99 @@
           proxy: PROXY
           interval: 86400
 
+        spotify:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs
+          path: ./ruleset/geosite-spotify.mrs
+          proxy: PROXY
+          interval: 86400
+        rutracker:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/rutracker.mrs
+          path: ./ruleset/geosite-rutracker.mrs
+          proxy: PROXY
+          interval: 86400
+        openai:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs
+          path: ./ruleset/geosite-openai.mrs
+          proxy: PROXY
+          interval: 86400
+        anthropic:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/anthropic.mrs
+          path: ./ruleset/geosite-anthropic.mrs
+          proxy: PROXY
+          interval: 86400
+        github:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
+          path: ./ruleset/geosite-github.mrs
+          proxy: PROXY
+          interval: 86400
+        youtube:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs
+          path: ./ruleset/geosite-youtube.mrs
+          proxy: PROXY
+          interval: 86400
+        twitter:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs
+          path: ./ruleset/geosite-twitter.mrs
+          proxy: PROXY
+          interval: 86400
+        whatsapp:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/whatsapp.mrs
+          path: ./ruleset/geosite-whatsapp.mrs
+          proxy: PROXY
+          interval: 86400
+        tiktok:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs
+          path: ./ruleset/geosite-tiktok.mrs
+          proxy: PROXY
+          interval: 86400
+        instagram:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/instagram.mrs
+          path: ./ruleset/geosite-instagram.mrs
+          proxy: PROXY
+          interval: 86400
+        supercell:
+          type: http
+          behavior: domain
+          format: mrs
+          url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/supercell.mrs
+          path: ./ruleset/geosite-supercell.mrs
+          proxy: PROXY
+          interval: 86400
+
       rules:
         # SSH Servers
         - DOMAIN,stockholm.bxteam.org,DIRECT
+        - DOMAIN-SUFFIX,xctrl,XCTRL
 
         # --- Blocking (highest priority) ---
         - RULE-SET,private-ips,DIRECT,no-resolve
@@ -330,17 +416,17 @@
         - PROCESS-NAME,Update.exe,PROXY
         - PROCESS-NAME,Telegram.exe,PROXY
         - RULE-SET,telegram-ips,PROXY,no-resolve
-        - GEOSITE,spotify,PROXY
-        - GEOSITE,rutracker,PROXY
-        - GEOSITE,openai,PROXY
-        - GEOSITE,anthropic,PROXY
-        - GEOSITE,github,PROXY
-        - GEOSITE,youtube,PROXY
-        - GEOSITE,twitter,PROXY
-        - GEOSITE,whatsapp,PROXY
-        - GEOSITE,tiktok,PROXY
-        - GEOSITE,instagram,PROXY
-        - GEOSITE,supercell,PROXY
+        - RULE-SET,spotify,PROXY
+        - RULE-SET,rutracker,PROXY
+        - RULE-SET,openai,PROXY
+        - RULE-SET,anthropic,PROXY
+        - RULE-SET,github,PROXY
+        - RULE-SET,youtube,PROXY
+        - RULE-SET,twitter,PROXY
+        - RULE-SET,whatsapp,PROXY
+        - RULE-SET,tiktok,PROXY
+        - RULE-SET,instagram,PROXY
+        - RULE-SET,supercell,PROXY
 
         # --- GAMES (DIRECT — without VPN) ---
         - RULE-SET,epicgames,DIRECT
@@ -362,7 +448,7 @@
         - RULE-SET,category-ru,DIRECT
         - RULE-SET,whitelist,DIRECT
         - RULE-SET,ru-apps,DIRECT
-        - AND,((RULE-SET,direct-ips),(NOT,((RULE-SET,ru-blocked-ips)))),DIRECT
+        - RULE-SET,direct-ips,DIRECT
         - DOMAIN-SUFFIX,azureedge.net,DIRECT
 
         # --- UDP ---
