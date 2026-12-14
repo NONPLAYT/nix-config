@@ -380,6 +380,21 @@ pinned = [
 width = 700
 sidebar = "compact"
 
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "detluck/performance-plus:shortcut"
+
 # ── Plugins ───────────────────────────────────────────────────────────────────
 
 [plugins]
