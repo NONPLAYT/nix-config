@@ -390,16 +390,12 @@
         - RULE-SET,private-domains,DIRECT
         - RULE-SET,win-spy,REJECT-DROP
 
+        # --- Torrents ---
+        - PROCESS-NAME,.qbittorrent-wrapped,DIRECT
+
         # --- Discord: real-time media only ---
         - AND,((NETWORK,udp),(IP-CIDR,66.22.192.0/18,no-resolve)),PROXY-UDP
         - AND,((NETWORK,udp),(PROCESS-NAME,Discord)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,DiscordCanary)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,DiscordPTB)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,Vesktop)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,Discord.exe)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,DiscordDevelopment.exe)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,DiscordCanary.exe)),PROXY-UDP
-        - AND,((NETWORK,udp),(PROCESS-NAME,DiscordPTB.exe)),PROXY-UDP
 
         # --- Discord: everything else ---
         - IP-CIDR,66.22.192.0/18,PROXY,no-resolve
@@ -410,8 +406,6 @@
         - DOMAIN-SUFFIX,discordapp.net,PROXY
 
         # --- Through proxy ---
-        - PROCESS-NAME,Update.exe,PROXY
-        - PROCESS-NAME,Telegram.exe,PROXY
         - RULE-SET,telegram-ips,PROXY,no-resolve
         - RULE-SET,spotify,PROXY
         - RULE-SET,rutracker,PROXY
