@@ -24,10 +24,7 @@
 
   services.blueman.enable = true;
 
-  services.scx-loader = {
-    enable = true;
-    config.default_sched = "scx_lavd";
-  };
+  boot.kernel.sysctl."kernel.sysrq" = 240;
 
   services.userborn.enable = true;
   system.etc.overlay.enable = true;
