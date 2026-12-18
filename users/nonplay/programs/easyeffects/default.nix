@@ -9,6 +9,7 @@ let
   easyeffectsrc = pkgs.writeText "easyeffectsrc" ''
     [EffectsPipelines]
     processAllInputs=false
+    processAllOutputs=false
 
     [StreamInputs]
     useDefaultInputDevice=false
@@ -16,7 +17,7 @@ let
     visiblePage=pluginsPage
 
     [StreamOutputs]
-    outputDevice=
+    useDefaultOutputDevice=true
     plugins=
     visiblePage=pluginsPage
 
@@ -26,10 +27,23 @@ let
     width=1251
   '';
 
+  spotifyToEasyeffects = ''
+    pulse.rules = [
+      {
+        matches = [
+          { application.process.binary = "spotify" }
+          { application.name = "~[Ss]potify.*" }
+        ]
+        actions = { update-props = { target.object = "easyeffects_sink" } }
+      }
+    ]
+  '';
+
   ladspaPath = "${pkgs.deepfilternet}/lib/ladspa";
 in
 {
   home.packages = [ pkgs.deepfilternet ];
+  xdg.configFile."pipewire/pipewire-pulse.conf.d/90-spotify-easyeffects.conf".text = spotifyToEasyeffects;
   home.sessionVariables.LADSPA_PATH = ladspaPath;
   systemd.user.sessionVariables.LADSPA_PATH = ladspaPath;
 
@@ -164,304 +178,6 @@ in
       };
     };
 
-    extraPresets.voice.output = {
-      blocklist = [ ];
-
-      plugins_order = [
-        "equalizer#0"
-        "compressor#0"
-        "limiter#0"
-      ];
-
-      "equalizer#0" =
-        let
-          bands = {
-            band0 = {
-              type = "Hi-pass";
-              mode = "RLC (BT)";
-              frequency = 70.0;
-              gain = 0.0;
-              q = 0.7;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band1 = {
-              type = "Bell";
-              mode = "RLC (BT)";
-              frequency = 300.0;
-              gain = -2.0;
-              q = 1.0;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band2 = {
-              type = "Bell";
-              mode = "RLC (BT)";
-              frequency = 2500.0;
-              gain = 3.0;
-              q = 0.9;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band3 = {
-              type = "Bell";
-              mode = "RLC (BT)";
-              frequency = 6500.0;
-              gain = -2.0;
-              q = 2.0;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band4 = {
-              type = "Hi-shelf";
-              mode = "RLC (BT)";
-              frequency = 12000.0;
-              gain = -3.0;
-              q = 0.7;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-          };
-        in
-        {
-          bypass = false;
-          "input-gain" = -3.0;
-          "output-gain" = 0.0;
-          mode = "IIR";
-          "num-bands" = 5;
-          balance = 0.0;
-          "pitch-left" = 0.0;
-          "pitch-right" = 0.0;
-          "split-channels" = false;
-          left = bands;
-          right = bands;
-        };
-
-      "compressor#0" = {
-        bypass = false;
-        mode = "Downward";
-        attack = 10.0;
-        release = 150.0;
-        ratio = 3.0;
-        knee = -6.0;
-        threshold = -26.0;
-        makeup = 5.0;
-        "release-threshold" = -40.0;
-        "boost-amount" = 0.0;
-        "boost-threshold" = -72.0;
-        "input-gain" = 0.0;
-        "output-gain" = 0.0;
-        "hpf-mode" = "Off";
-        "hpf-frequency" = 10.0;
-        "lpf-mode" = "Off";
-        "lpf-frequency" = 20000.0;
-        dry = -80.01;
-        wet = 0.0;
-        "stereo-split" = false;
-        "input-to-link" = 0.0;
-        "input-to-sidechain" = 0.0;
-        "link-to-input" = 0.0;
-        "link-to-sidechain" = 0.0;
-        "sidechain-to-input" = 0.0;
-        "sidechain-to-link" = 0.0;
-        sidechain = {
-          lookahead = 0.0;
-          mode = "RMS";
-          preamp = 0.0;
-          reactivity = 10.0;
-          source = "Middle";
-          "stereo-split-source" = "Left/Right";
-          type = "Feed-forward";
-        };
-      };
-
-      "limiter#0" = {
-        bypass = false;
-        mode = "Herm Wide";
-        threshold = -1.0;
-        attack = 2.0;
-        release = 20.0;
-        lookahead = 1.0;
-        oversampling = "None";
-        dithering = "None";
-        "gain-boost" = false;
-        alr = false;
-        "alr-attack" = 5.0;
-        "alr-knee" = 0.0;
-        "alr-release" = 50.0;
-        "input-gain" = 0.0;
-        "output-gain" = 0.0;
-        "stereo-link" = 100.0;
-        "sidechain-type" = "Internal";
-        "sidechain-preamp" = 0.0;
-        "input-to-link" = 0.0;
-        "input-to-sidechain" = 0.0;
-        "link-to-input" = 0.0;
-        "link-to-sidechain" = 0.0;
-        "sidechain-to-input" = 0.0;
-        "sidechain-to-link" = 0.0;
-      };
-    };
-
-    extraPresets.game.output = {
-      blocklist = [ ];
-
-      plugins_order = [
-        "equalizer#0"
-        "compressor#0"
-        "limiter#0"
-      ];
-
-      "equalizer#0" =
-        let
-          bands = {
-            band0 = {
-              type = "Hi-pass";
-              mode = "RLC (BT)";
-              frequency = 30.0;
-              gain = 0.0;
-              q = 0.7;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band1 = {
-              type = "Lo-shelf";
-              mode = "RLC (BT)";
-              frequency = 120.0;
-              gain = -3.0;
-              q = 0.7;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band2 = {
-              type = "Bell";
-              mode = "RLC (BT)";
-              frequency = 450.0;
-              gain = -1.5;
-              q = 1.0;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band3 = {
-              type = "Bell";
-              mode = "RLC (BT)";
-              frequency = 3000.0;
-              gain = 3.5;
-              q = 0.8;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-            band4 = {
-              type = "Hi-shelf";
-              mode = "RLC (BT)";
-              frequency = 9000.0;
-              gain = 1.0;
-              q = 0.7;
-              slope = "x1";
-              width = 4.0;
-              mute = false;
-              solo = false;
-            };
-          };
-        in
-        {
-          bypass = false;
-          "input-gain" = -4.0;
-          "output-gain" = 0.0;
-          mode = "IIR";
-          "num-bands" = 5;
-          balance = 0.0;
-          "pitch-left" = 0.0;
-          "pitch-right" = 0.0;
-          "split-channels" = false;
-          left = bands;
-          right = bands;
-        };
-
-      "compressor#0" = {
-        bypass = false;
-        mode = "Downward";
-        attack = 5.0;
-        release = 100.0;
-        ratio = 2.5;
-        knee = -6.0;
-        threshold = -30.0;
-        makeup = 6.0;
-        "release-threshold" = -40.0;
-        "boost-amount" = 0.0;
-        "boost-threshold" = -72.0;
-        "input-gain" = 0.0;
-        "output-gain" = 0.0;
-        "hpf-mode" = "Off";
-        "hpf-frequency" = 10.0;
-        "lpf-mode" = "Off";
-        "lpf-frequency" = 20000.0;
-        dry = -80.01;
-        wet = 0.0;
-        "stereo-split" = false;
-        "input-to-link" = 0.0;
-        "input-to-sidechain" = 0.0;
-        "link-to-input" = 0.0;
-        "link-to-sidechain" = 0.0;
-        "sidechain-to-input" = 0.0;
-        "sidechain-to-link" = 0.0;
-        sidechain = {
-          lookahead = 0.0;
-          mode = "RMS";
-          preamp = 0.0;
-          reactivity = 10.0;
-          source = "Middle";
-          "stereo-split-source" = "Left/Right";
-          type = "Feed-forward";
-        };
-      };
-
-      "limiter#0" = {
-        bypass = false;
-        mode = "Herm Wide";
-        threshold = -1.0;
-        attack = 1.0;
-        release = 20.0;
-        lookahead = 1.0;
-        oversampling = "None";
-        dithering = "None";
-        "gain-boost" = false;
-        alr = false;
-        "alr-attack" = 5.0;
-        "alr-knee" = 0.0;
-        "alr-release" = 50.0;
-        "input-gain" = 0.0;
-        "output-gain" = 0.0;
-        "stereo-link" = 100.0;
-        "sidechain-type" = "Internal";
-        "sidechain-preamp" = 0.0;
-        "input-to-link" = 0.0;
-        "input-to-sidechain" = 0.0;
-        "link-to-input" = 0.0;
-        "link-to-sidechain" = 0.0;
-        "sidechain-to-input" = 0.0;
-        "sidechain-to-link" = 0.0;
-      };
-    };
-
     extraPresets.fifine-am8.input = {
       blocklist = [ ];
 
@@ -472,7 +188,6 @@ in
         "gate#0"
         "equalizer#0"
         "compressor#0"
-        "deesser#0"
         "limiter#0"
       ];
 
@@ -671,24 +386,6 @@ in
         };
       };
 
-      "deesser#0" = {
-        bypass = false;
-        mode = "Split";
-        detection = "RMS";
-        "f1-freq" = 4000.0;
-        "f1-level" = -6.0;
-        "f2-freq" = 8000.0;
-        "f2-level" = -6.0;
-        "f2-q" = 1.5;
-        threshold = -18.0;
-        ratio = 3.0;
-        laxity = 15;
-        makeup = 0.0;
-        "input-gain" = 0.0;
-        "output-gain" = 0.0;
-        "sc-listen" = false;
-      };
-
       "limiter#0" = {
         bypass = false;
         mode = "Herm Wide";
@@ -724,5 +421,9 @@ in
       cp ${easyeffectsrc} "$HOME/.config/easyeffects/db/easyeffectsrc"
       chmod u+w "$HOME/.config/easyeffects/db/easyeffectsrc"
     fi
+    rc="$HOME/.config/easyeffects/db/easyeffectsrc"
+    ${pkgs.crudini}/bin/crudini --ini-options=nospace --set "$rc" EffectsPipelines processAllOutputs false
+    ${pkgs.crudini}/bin/crudini --ini-options=nospace --set "$rc" StreamOutputs useDefaultOutputDevice true
+    ${pkgs.crudini}/bin/crudini --ini-options=nospace --del "$rc" StreamOutputs outputDevice
   '';
 }
