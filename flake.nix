@@ -64,7 +64,7 @@
 
     xctrl.url = "github:NONPLAYT/xctrl";
 
-    riven.url = "github:BX-Team/Riven/v1.3.2";
+    riven.url = "github:BX-Team/Riven/v1.4.0";
 
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
