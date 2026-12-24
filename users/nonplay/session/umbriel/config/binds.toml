@@ -26,6 +26,7 @@
 "Mod+I" = "spawn noctalia msg settings-toggle"
 "Mod+P" = "spawn noctalia msg power-cycle"
 "Mod+Shift+I" = "spawn noctalia msg caffeine-toggle"
+"Mod+Shift+N" = { action = "spawn night-mode", allow_when_locked = true, repeat = false }
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Semicolon" = "spawn noctalia msg panel-toggle launcher /emo"
 

@@ -4,6 +4,7 @@
   imports = [
     ./noctalia
     ./umbriel
+    ./night-mode
   ];
 
   home.packages = with pkgs; [

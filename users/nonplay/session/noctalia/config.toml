@@ -180,7 +180,7 @@ enabled = true
 timeout = 1200
 locked_timeout = 600
 action = "suspend"
-enabled = true
+enabled = false
 
 # ── Bars ──────────────────────────────────────────────────────────────────────
 
@@ -225,7 +225,7 @@ background_opacity = 0.9
 margin_edge = 0
 radius = 20
 concave_edge_corners = true
-margin_ends = 300
+margin_ends = 290
 padding = 8
 widget_spacing = 10
 scale = 1.0
@@ -247,7 +247,7 @@ enabled = true
 fill = "primary"
 opacity = 0.12
 padding = 10.0
-members = ["launcher", "settings", "session", "power_profile"]
+members = ["launcher", "settings", "session", "power_profile", "night_mode"]
 
 [[bar.tools.capsule_group]]
 id = "utils"
@@ -326,6 +326,14 @@ type = "mdj2812/mihomo-control:widget"
 label_content = "none"
 icon_color_mode = "custom"
 icon_color = "on_surface_variant"
+
+[widget.night_mode]
+type = "custom_button"
+glyph = "moon"
+tooltip = "Night mode"
+
+[widget.night_mode.actions]
+left = "exec /etc/profiles/per-user/nonplay/bin/night-mode"
 
 [widget.color_picker]
 type = "oldirtty/color_picker:widget"

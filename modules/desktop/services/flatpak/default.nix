@@ -19,7 +19,6 @@
       "com.discordapp.Discord"
       "org.vinegarhq.Sober"
       "org.vinegarhq.Vinegar"
-      "com.soulfiremc.soulfire"
     ];
 
     update.auto = {
