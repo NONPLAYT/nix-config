@@ -10,7 +10,6 @@
 
     ../../modules/boot
     ../../modules/hardware/nvidia.nix
-    ../../modules/desktop/services/frp
     ../../modules/desktop/services/printing
   ];
 

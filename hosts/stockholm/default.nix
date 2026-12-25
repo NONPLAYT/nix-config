@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
 
     ../../modules/server/services/cloudflared
-    ../../modules/server/services/frp
     ../../modules/server/services/mailserver
     ../../modules/server/services/mojang-proxy
     ../../modules/server/services/nginx
