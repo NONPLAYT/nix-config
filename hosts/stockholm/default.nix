@@ -5,7 +5,6 @@
 
     ../../modules/server/services/cloudflared
     ../../modules/server/services/mailserver
-    ../../modules/server/services/mojang-proxy
     ../../modules/server/services/nginx
     ../../modules/server/services/reposilite
     ../../modules/server/services/rfc-bot
