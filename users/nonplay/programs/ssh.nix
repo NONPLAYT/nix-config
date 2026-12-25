@@ -22,6 +22,11 @@
         User = "root";
         Port = 2022;
       };
+      "pi" = {
+        HostName = "10.20.0.2";
+        User = "root";
+        Port = 2022;
+      };
     };
   };
 }

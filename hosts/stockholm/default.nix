@@ -9,7 +9,6 @@
     ../../modules/server/services/nginx
     ../../modules/server/services/reposilite
     ../../modules/server/services/rfc-bot
-    ../../modules/server/services/vaultwarden
   ];
 
   boot = {

@@ -8,7 +8,7 @@
     ../../proxy
   ];
 
-  services.qemuGuest.enable = true;
+  services.qemuGuest.enable = lib.mkDefault true;
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
   networking = {

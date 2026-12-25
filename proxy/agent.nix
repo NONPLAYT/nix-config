@@ -34,6 +34,20 @@ in
     };
   };
 
+  systemd.paths.xctrl-restart = {
+    description = "restart requests from the xctrl agent";
+    wantedBy = [ "multi-user.target" ];
+    pathConfig.PathChanged = "/var/lib/xctrl/restart";
+  };
+
+  systemd.services.xctrl-restart = {
+    description = "restart mihomo and the xctrl agent";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl restart mihomo.service xctrl-agent.service";
+    };
+  };
+
   sops.templates.xctrl.restartUnits = [ "xctrl-agent.service" ];
 
   services.nginx.virtualHosts.${node.fqdn} = {

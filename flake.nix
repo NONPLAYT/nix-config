@@ -89,6 +89,7 @@
         vega = "server";
         stockholm = "server";
         roglab = "server";
+        pi = "server";
       };
 
       mkSystem =

@@ -6,6 +6,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./vault-backup.nix
     inputs.hardware.nixosModules.common-cpu-amd
 
     ../../modules/boot
@@ -14,6 +15,7 @@
   ];
 
   boot = {
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
     kernelPackages = pkgs.linuxPackages_latest;
     extraModulePackages = [
       pkgs.linuxPackages_latest.v4l2loopback
@@ -46,6 +48,21 @@
   networking = {
     hostName = "home";
     domain = "bxteam.org";
+
+    networkmanager.ensureProfiles.profiles.pi = {
+      connection = {
+        id = "pi";
+        type = "ethernet";
+        interface-name = "enp42s0";
+      };
+      ethernet.wake-on-lan = 64;
+      ipv4 = {
+        method = "manual";
+        address1 = "10.20.0.1/30";
+        never-default = true;
+      };
+      ipv6.method = "link-local";
+    };
   };
 
   home-manager.users.nonplay.xdg.configFile = {

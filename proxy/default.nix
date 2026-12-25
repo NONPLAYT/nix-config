@@ -5,7 +5,8 @@ let
 
   isNode = lib.any (n: n.name == host) nodes;
   apiPath = "/xctrl";
-  isController = host == "stockholm";
+  controller = "pi";
+  isController = host == controller;
 in
 {
   _module.args = {

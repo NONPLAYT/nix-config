@@ -1,9 +1,14 @@
 { inputs, pkgs, ... }:
 
 let
-  xctrl = inputs.xctrl.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  xctrl =
+    if pkgs.stdenv.hostPlatform.isAarch64
+    then inputs.xctrl.packages.x86_64-linux.aarch64
+    else inputs.xctrl.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
+  environment.systemPackages = [ xctrl ];
+
   systemd.services.xctrl = {
     description = "xctrl controller and subscription server";
     wantedBy = [ "multi-user.target" ];
