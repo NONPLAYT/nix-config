@@ -45,7 +45,7 @@ let
     xhttp-config.path = i.path;
     reality-config = {
       dest = cover;
-      private-key = config.sops.placeholder."${host}/xray/private-key";
+      private-key = config.sops.placeholder."${host}/mihomo/private-key";
       short-id = [ config.sops.placeholder."proxy/nodes/${host}/sid" ];
       server-names = [ node.fqdn ];
     };
